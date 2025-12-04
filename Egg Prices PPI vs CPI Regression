@@ -1,28 +1,28 @@
 # Load necessary libraries
 library(tidyverse)
 
-# Step 1: Read the datasets (PPI and CPI)
-ppi_data <- read.csv("/Users/YaDavv/Downloads/WPU01710703.csv")  # Path to your PPI dataset
-cpi_data <- read.csv("/Users/YaDavv/Downloads/APU0000708111.csv")  # Path to your CPI dataset
+# Step 1: Read the datasets (PPI and Egg prices)
+ppi_data <- read.csv("/Users/YaDavv/Downloads/WPU01710703.csv")  # Path to PPI dataset
+egg_data <- read.csv("/Users/YaDavv/Downloads/APU0000708111.csv")  # Path to egg prices dataset
 
 # Step 2: Check the data to ensure it's correct
 head(ppi_data)
-head(cpi_data)
+head(egg_data)
 
 # Step 3: Clean and format the data
 # Rename the columns for easier reference
 colnames(ppi_data) <- c("Date", "PPI_Eggs")
-colnames(cpi_data) <- c("Date", "CPI_Eggs")
+colnames(egg_data) <- c("Date", "AvgPrice_Eggs")
 
 # Convert the Date columns to Date format
 ppi_data$Date <- as.Date(ppi_data$Date)
-cpi_data$Date <- as.Date(cpi_data$Date)
+egg_data$Date <- as.Date(egg_data$Date)
 
 # Step 4: Merge the datasets by 'Date'
-data <- merge(ppi_data, cpi_data, by = "Date")
+data <- merge(ppi_data, egg_data, by = "Date")
 
-# Step 5: Fit the regression model: CPI as  dependent variable, PPI as  independent variable
-model <- lm(CPI_Eggs ~ PPI_Eggs, data = data)
+# Step 5: Fit the regression model: Egg prices as  dependent variable, PPI as  independent variable
+model <- lm(AvgPrice_Eggs ~ PPI_Eggs, data = data)
 
 # Step 6: Print the model summary to get results
 summary(model)
